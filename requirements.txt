@@ -1,0 +1,12 @@
+swig
+gymnasium[box2d]
+pygame
+numpy
+pandas
+matplotlib
+opencv-python
+scikit-learn
+tensorflow
+joblib
+umap-learn
+jupyter
