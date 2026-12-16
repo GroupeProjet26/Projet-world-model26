@@ -1,0 +1,89 @@
+
+RULES--------------------------------------------------------------------------------------------------------------------------------------------------
+
+#   If continuous there are 3 actions :
+
+    0: steering, -1 is full left, +1 is full right
+
+    1: gas
+
+    2: braking
+
+If discrete there are 5 actions:
+
+    0: do nothing
+
+    1: steer right
+
+    2: steer left
+
+    3: gas
+
+    4: brake
+
+SCREEN---------------------------------------------------------------------------------------------------------------------------------------------
+
+
+ 96x96 RGB
+
+REWARD SYSTEM ----------------------------------------------------------------------------------------------------------------------------------
+
+ The reward is -0.1 every frame and +1000/N for every track tile visited,
+  where N is the total number of tiles visited in the track.
+   For example, if you have finished in 732 frames,
+  your reward is 1000 - 0.1*732 = 926.8 points.
+
+  key functions 
+
+  make()
+  Env.reset()
+  Env.step()
+  Env.render
+
+AGENT LOGIC------------------------------------------------------------------------------------------------------------------------------------------- 
+
+
+ Agent observes the current situation (like looking at a game screen)
+
+ Agent chooses an action based on what it sees (like pressing a button)
+
+ Environment responds with a new situation and a reward (game state changes, score updates)
+
+ Repeat until the episode ends
+
+CODING TERMS---------------------------------------------------------------------------------------------------------------------------------------------
+
+ -----init environment------ 
+
+
+ import gymnasium as gym
+
+ # Create a simple environment perfect for beginners
+ env = gym.make('CartPole-v1')
+
+ ----------------------------------
+ - Action space : what can your agent do 
+ - Observation space : what can your agent see
+
+ ------------------------------------------------
+
+    Box: describes bounded space with upper and lower limits of any n-dimensional shape (like continuous control or image pixels).
+
+    Discrete: describes a discrete space where {0, 1, ..., n-1} are the possible values (like button presses or menu choices).
+
+    MultiBinary: describes a binary space of any n-dimensional shape (like multiple on/off switches).
+
+    MultiDiscrete: consists of a series of Discrete action spaces with different numbers of actions in each element.
+
+    Text: describes a string space with minimum and maximum length.
+
+    Dict: describes a dictionary of simpler spaces (like our GridWorld example you’ll see later).
+
+    Tuple: describes a tuple of simple spaces.
+
+    Graph: describes a mathematical graph (network) with interlinking nodes and edges.
+
+    Sequence: describes a variable length of simpler space elements
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+next-> training agent
