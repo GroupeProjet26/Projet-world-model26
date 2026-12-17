@@ -1,5 +1,9 @@
 from check_data import *
 import matplotlib.pyplot as plt
+import os
+
+if "plots" not in os.listdir():
+    os.mkdir("./plots")
 
 
 def count_score(rewards):
@@ -36,30 +40,34 @@ def initData():
 observations, actions, rewards, terminated, truncated, obs_offsets, action_offsets = initData()
 
 def getStatsIntoPng(actions):
-        steer=[]
-        gas=[]
-        brake=[]
-        for i in range(len(actions)):
-            steer.append(actions[i][0])
-            gas.append(actions[i][1])            
-            brake.append(actions[i][2])
+    steer=[]
+    gas=[]
+    brake=[]
+    for i in range(len(actions)):
+        steer.append(actions[i][0])
+        gas.append(actions[i][1])            
+        brake.append(actions[i][2])
 
-        plt.plot(steer)
-        plt.ylabel("steer value (-1 = gauche | 1 = droite)")
-        plt.xlabel("over time")
-        plt.savefig('./plots/steer.png')
-        plt.clf()
+    plt.plot(steer)
+    plt.ylabel("steer value (-1 = gauche | 1 = droite)")
+    plt.xlabel("over time")
+    plt.savefig('./plots/steer.png')
+    plt.clf()
 
-        plt.plot(gas)
-        plt.ylabel("gas value")
-        plt.xlabel("over time")
-        plt.savefig('./plots/gas.png')
-        plt.clf()
+    plt.plot(gas)
+    plt.ylabel("gas value")
+    plt.xlabel("over time")
+    plt.savefig('./plots/gas.png')
+    plt.clf()
 
-        plt.plot(brake)
-        plt.ylabel("brake value")
-        plt.xlabel("over time")
-        plt.savefig('./plots/brake.png')
-        plt.clf()
+    plt.plot(brake)
+    plt.ylabel("brake value")
+    plt.xlabel("over time")
+    plt.savefig('./plots/brake.png')
+    plt.clf()
 
-        return 0
+    print("Done ! (check /plots)")
+
+    return 0
+
+getStatsIntoPng(actions)
